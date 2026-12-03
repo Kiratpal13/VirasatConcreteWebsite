@@ -76,11 +76,7 @@
     <link rel="preload" as="image" href="../../assets/images/garage-pads/garage-pads-concrete-calgary-alpine.webp">
 </head>
 <body>
-
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBGBFWVZ"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBGBFWVZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <header class="site-header">
     <div class="container header-inner">
@@ -107,13 +103,20 @@
                 <li><a href="/blog/">Blog</a></li>
                 <li><a href="/about/">About</a></li>
                 <li><a href="/faq/">FAQ</a></li>
-                <li><a href="/#contact" class="nav-cta-btn">Get a Quote</a></li>
+                <li><a class="service-header-phone" href="tel:+15879362818">(587) 936-2818</a></li>
+                <li><a href="#service-quote" class="nav-cta-btn">Get a Free Quote</a></li>
             </ul>
         </nav>
     </div>
 </header>
 
     <main>
+        <section class="service-offer" aria-label="2027 pour booking offer">
+            <div class="container service-offer-inner">
+                <div><p><strong>Book by Feb 28 and we lock in your price.</strong></p><span class="service-offer-note">Terms and conditions apply. Please confirm with a sales representative.</span></div>
+                <div class="service-offer-actions"><a href="#service-quote" class="btn btn-primary">Get a Free Quote</a><a class="service-offer-phone" href="tel:+15879362818">(587) 936-2818</a></div>
+            </div>
+        </section>
         <section class="page-hero">
             <div class="hero-bg">
                 <div class="overlay"></div>
@@ -122,8 +125,28 @@
             <div class="container hero-content">
                 <h1>Garage Pads</h1>
                 <p class="hero-sub">The solid foundation for your new garage needs.</p>
-                <a href="tel:+15879362818" class="btn btn-primary">Call for Estimate</a>
+                <a href="tel:+15879362818" class="btn btn-primary">Call Now</a>
             </div>
+        </section>
+
+        <section class="section service-quote-section" id="service-quote">
+            <div class="container"><div class="service-quote-card">
+                <h2>Get a Free Quote</h2><p>Tell us about your garage pad project and we’ll follow up.</p>
+                <form action="https://formspree.io/f/xeenbrgl" method="POST" id="quote-form">
+                    <input type="hidden" name="_next" value="https://virasatconcrete.ca/thank-you/"><input type="hidden" name="page_source" value="Garage Pads">
+                    <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label for="company-website">Leave this field empty</label><input type="text" id="company-website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+                    <div class="service-quote-fields">
+                        <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" name="name" required autocomplete="name"></div>
+                        <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+                        <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" required autocomplete="tel"></div>
+                        <div class="form-group"><label for="area">Project Location</label><input type="text" id="area" name="area" autocomplete="address-level2"></div>
+                        <div class="form-group"><label for="service">Service Needed</label><select id="service" name="service"><option value="Driveway">Driveway</option><option value="Garage Pad" selected>Garage Pad</option><option value="Exposed Aggregate">Exposed Aggregate</option><option value="Patio">Patio</option><option value="Sidewalk/Steps">Sidewalk/Steps</option><option value="Retaining Wall">Retaining Wall</option><option value="Commercial">Commercial</option><option value="Repair/Resurfacing">Repair/Resurfacing</option><option value="Other">Other</option></select></div>
+                        <div class="form-group"><label for="project-timing">When do you want to start?</label><select id="project-timing" name="project_timing"><option value="">Select timing</option><option>As soon as possible</option><option>Within 1–3 months</option><option>Within 3–6 months</option><option>Later / planning</option><option>Not sure yet</option></select></div>
+                        <div class="form-group full-span"><label for="message">Project Details</label><textarea id="message" name="message" rows="4"></textarea></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">Get a Free Quote</button>
+                </form>
+            </div></div>
         </section>
 
         <!-- Intro Content -->
@@ -290,7 +313,19 @@
             <div class="container">
                 <h2 style="color:white">Planning a Garage Build?</h2>
                 <br>
-                <a href="/#contact" class="btn btn-outline-white">Get a Quote</a>
+                <a href="#service-quote" class="btn btn-outline-white">Get a Free Quote</a>
+            </div>
+        </section>
+        <section class="section service-proof">
+            <div class="container">
+                <h2 class="text-center">Client Testimonials</h2>
+                <p class="service-proof-badges"><span>✓ Licensed &amp; Insured</span><span>✓ WCB Coverage</span></p>
+                <div class="grid-3">
+                    <blockquote class="review-card"><div class="stars">★★★★★</div><p>“Virasat Concrete did an amazing job on our driveway. The team was professional, on time, and the finish is flawless.”</p><cite>— Sarah M., Calgary</cite></blockquote>
+                    <blockquote class="review-card"><div class="stars">★★★★★</div><p>“Best pricing I found for a garage pad, but the quality wasn't compromised. Passed city inspection with flying colors.”</p><cite>— Jason K., Airdrie</cite></blockquote>
+                    <blockquote class="review-card"><div class="stars">★★★★★</div><p>“They transformed our backyard with a beautiful stamped patio. Highly recommend their design team.”</p><cite>— Amrit S., NE Calgary</cite></blockquote>
+                </div>
+                <div class="service-warranty"><h3>Workmanship warranty</h3><p>Our standards include a one-year guarantee against workmanship-related surface spalling. Cracks and breaks are excluded; see our <a href="/standards-of-service/">Standards of Service</a> for full terms.</p></div>
             </div>
         </section>
     </main>
@@ -336,6 +371,7 @@
         </div>
     </footer>
 
+    <div class="mobile-sticky-bar"><a href="tel:+15879362818" class="sticky-btn phone">Call Now</a><a href="#service-quote" class="sticky-btn quote">Get a Free Quote</a></div>
     <script src="../../assets/js/main.js" defer></script>
     
     <!-- Lightbox Modal -->

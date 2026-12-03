@@ -68,7 +68,9 @@ const accordions = document.querySelectorAll('.accordion-btn');
 accordions.forEach(acc => {
     acc.addEventListener('click', function() {
         this.classList.toggle('active');
-        const panel = this.nextElementSibling;
+        const question = this.parentElement.classList.contains('faq-question') ? this.parentElement : this;
+        if (question !== this) question.classList.toggle('active');
+        const panel = question.nextElementSibling;
         const icon = this.querySelector('.icon');
         
         if (panel.style.maxHeight) {
@@ -82,6 +84,66 @@ accordions.forEach(acc => {
         }
     });
 });
+
+// Form and phone conversion events; does not alter GTM's existing click/form contracts.
+document.querySelectorAll('form#quote-form').forEach(form => {
+    form.addEventListener('submit', () => {
+        const source = form.querySelector('[name="page_source"]')?.value || 'Homepage';
+        try { sessionStorage.setItem('vcLeadPageSource', source); } catch (error) {}
+    });
+});
+
+document.addEventListener('click', event => {
+    const phoneLink = event.target instanceof Element ? event.target.closest('a[href^="tel:"]') : null;
+    if (!phoneLink) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'click_to_call' });
+});
+
+// Ensure FAQ questions use heading semantics on the FAQ and service pages.
+{
+    const questions = Array.from(document.querySelectorAll('main .accordion-btn'));
+    const entities = [];
+    questions.forEach(button => {
+        let heading = button.parentElement;
+        if (!heading.matches('h3.faq-question')) {
+            heading = document.createElement('h3');
+            heading.className = 'faq-question';
+            button.parentNode.insertBefore(heading, button);
+            heading.appendChild(button);
+        }
+        const answerPanel = heading.nextElementSibling;
+        const questionCopy = button.cloneNode(true);
+        questionCopy.querySelector('.icon')?.remove();
+        const questionText = questionCopy.textContent.trim();
+        const answerText = answerPanel?.classList.contains('accordion-panel') ? answerPanel.textContent.trim() : '';
+        if (questionText && answerText) {
+            entities.push({
+                '@type': 'Question',
+                name: questionText,
+                acceptedAnswer: { '@type': 'Answer', text: answerText }
+            });
+        }
+    });
+    if (entities.length && document.querySelector('.service-offer')) {
+        const schema = document.createElement('script');
+        schema.type = 'application/ld+json';
+        schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: entities });
+        document.head.appendChild(schema);
+    }
+}
+
+// Fire generate_lead only on the thank-you destination after Formspree redirects.
+if (window.location.pathname.replace(/\/$/, '') === '/thank-you') {
+    try {
+        const source = sessionStorage.getItem('vcLeadPageSource');
+        if (source) {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'generate_lead', page_source: source });
+            sessionStorage.removeItem('vcLeadPageSource');
+        }
+    } catch (error) {}
+}
 
 // --- 4. SCROLL ANIMATION ---
 const observer = new IntersectionObserver((entries) => {
