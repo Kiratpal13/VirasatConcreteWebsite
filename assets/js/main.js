@@ -85,6 +85,11 @@ accordions.forEach(acc => {
     });
 });
 
+// Ensure every phone link carries the tracking marker, including shared and sticky links.
+document.querySelectorAll('a[href^="tel:"]').forEach(phoneLink => {
+    phoneLink.dataset.track = 'phone-click';
+});
+
 // Form and phone conversion events; does not alter GTM's existing click/form contracts.
 document.querySelectorAll('form#quote-form').forEach(form => {
     form.addEventListener('submit', () => {

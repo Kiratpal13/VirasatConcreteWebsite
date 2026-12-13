@@ -474,7 +474,19 @@ h2 { font-size: 2rem; margin-bottom: 1rem; }
         background: white; box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: 0.3s ease; padding-top: 80px;
     }
     .main-nav.active { right: 0; }
-    .nav-list { flex-direction: column; align-items: flex-start; padding: 0 30px; }
+    .nav-list { display: flex; flex-direction: column; align-items: stretch; padding: 0 30px; }
+    .nav-list > li { width: 100%; }
+    .nav-list > li > a.nav-cta-btn,
+    .nav-list > li > a.btn[href="/#contact"] {
+        display: block;
+        width: 100%;
+        padding: 14px 18px;
+        background: var(--accent);
+        color: var(--primary) !important;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.3;
+    }
     .hero h1 { font-size: 2rem; }
 }
 
